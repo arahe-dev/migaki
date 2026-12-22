@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="880" height="350" role="img">
+  <title>Migaki Execution Architecture</title>
+  <desc>No-Op Gate short-circuit for 1-file tasks, Control Plane with parent skill and one-shot env-probe, cinnabar Role Gate boundary, and Data Plane workers.</desc>
+  <defs>
+    <pattern id="a12" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+    <pattern id="a25" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+    <pattern id="a37" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+    <pattern id="a50" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+    <pattern id="a75" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+    <marker id="arr" viewBox="0 0 6 6" refX="6" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+      <polygon points="0,0 6,3 0,6" fill="#4A463F"/>
+    </marker>
+  </defs>
+  <rect width="880" height="350" fill="#F4F1EA"/>
+
+  <!-- Top Row: Task -> No-Op Gate -> Short-circuit -->
+  <rect x="44" y="28" width="120" height="40" fill="url(#a25)" shape-rendering="crispEdges"/>
+  <rect x="40" y="24" width="120" height="40" fill="#EAE5DA" stroke="#857D70" stroke-width="1"/>
+  <text x="100" y="48" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#171614">Task</text>
+
+  <line x1="160" y1="44" x2="228" y2="44" stroke="#4A463F" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- No-Op Gate -->
+  <rect x="232" y="24" width="196" height="40" fill="#EAE5DA" stroke="#171614" stroke-width="1.2"/>
+  <rect x="232" y="24" width="196" height="4" fill="url(#a25)" shape-rendering="crispEdges"/>
+  <text x="330" y="48" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#171614">No-Op Gate (1-file?)</text>
+
+  <!-- Right short-circuit -->
+  <line x1="428" y1="44" x2="546" y2="44" stroke="#4A463F" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="487" y="37" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">yes</text>
+  <rect x="550" y="24" width="290" height="40" fill="#F4F1EA" stroke="#857D70" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="695" y="48" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" fill="#4A463F">Direct edit · 0 orchestration overhead</text>
+
+  <!-- Arrow down into Control Plane -->
+  <line x1="330" y1="64" x2="330" y2="96" stroke="#4A463F" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="342" y="84" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">multi-step</text>
+
+  <!-- CONTROL PLANE ZONE -->
+  <rect x="40" y="100" width="800" height="92" fill="#EAE5DA" stroke="#857D70" stroke-width="1"/>
+  <rect x="40" y="100" width="800" height="8" fill="url(#a12)" shape-rendering="crispEdges"/>
+  <text x="56" y="124" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#615B52">CONTROL PLANE · PARENT ONLY</text>
+
+  <!-- Parent box -->
+  <rect x="60" y="138" width="280" height="42" fill="url(#a25)" shape-rendering="crispEdges"/>
+  <rect x="56" y="134" width="280" height="42" fill="#F4F1EA" stroke="#171614" stroke-width="1.2"/>
+  <text x="72" y="154" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#171614">Parent Orchestrator</text>
+  <text x="72" y="169" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">SKILL.md (~800 tok) · routes &amp; verifies</text>
+
+  <!-- env-probe box -->
+  <line x1="336" y1="155" x2="404" y2="155" stroke="#4A463F" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="412" y="138" width="210" height="42" fill="url(#a25)" shape-rendering="crispEdges"/>
+  <rect x="408" y="134" width="210" height="42" fill="#F4F1EA" stroke="#857D70" stroke-width="1"/>
+  <text x="424" y="154" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#171614">env-probe.mjs</text>
+  <text x="424" y="169" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">runs 1x · OS/shell/runtime</text>
+
+  <!-- HOST FACTS pill/plate -->
+  <line x1="618" y1="155" x2="664" y2="155" stroke="#4A463F" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="668" y="134" width="156" height="42" fill="#E0DAD0" stroke="#857D70" stroke-width="1"/>
+  <text x="746" y="153" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#171614">HOST FACTS</text>
+  <text x="746" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#615B52">6 lines · gotcha-first</text>
+
+  <!-- ROLE GATE BOUNDARY (SOLE CINNABAR ELEMENT) -->
+  <line x1="40" y1="214" x2="840" y2="214" stroke="#A3341D" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="56" y="204" width="286" height="18" fill="#F4F1EA"/>
+  <text x="62" y="217" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#A3341D">ROLE GATE — doctrine stays above this line</text>
+
+  <!-- Brief down arrow & Proof return arrow -->
+  <line x1="210" y1="176" x2="210" y2="254" stroke="#4A463F" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="220" y="224" width="194" height="20" fill="#F4F1EA"/>
+  <text x="224" y="238" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#4A463F">4-block brief (~150 tok)</text>
+
+  <line x1="640" y1="258" x2="640" y2="180" stroke="#4A463F" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <rect x="650" y="224" width="182" height="20" fill="#F4F1EA"/>
+  <text x="654" y="238" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#4A463F">budgeted inline proof</text>
+
+  <!-- DATA PLANE ZONE -->
+  <rect x="40" y="258" width="800" height="68" fill="#F4F1EA" stroke="#857D70" stroke-width="1"/>
+  <text x="56" y="276" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#615B52">DATA PLANE · LEAF WORKERS (ZERO APPENDED DOCTRINE)</text>
+
+  <rect x="56" y="286" width="234" height="28" fill="#EAE5DA" stroke="#171614" stroke-width="1"/>
+  <text x="173" y="304" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#171614">Worker A · scoped read/edit</text>
+
+  <rect x="323" y="286" width="234" height="28" fill="#EAE5DA" stroke="#171614" stroke-width="1"/>
+  <text x="440" y="304" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#171614">Worker B · scoped read/edit</text>
+
+  <rect x="590" y="286" width="234" height="28" fill="#EAE5DA" stroke="#171614" stroke-width="1"/>
+  <text x="707" y="304" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#171614">Worker C · inline codemode</text>
+</svg>

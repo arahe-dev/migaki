@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img">
+  <title>Role Gate Comparison</title>
+  <desc>Side-by-side comparison of leaking parent orchestration doctrine into workers versus Migaki Role Gate.</desc>
+  <defs>
+    <pattern id="r12" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+    <pattern id="r25" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+    <pattern id="r37" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+    <pattern id="r50" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+    <pattern id="r75" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
+  </defs>
+  <rect width="880" height="280" fill="#F4F1EA"/>
+
+  <!-- Center divider -->
+  <line x1="440" y1="24" x2="440" y2="256" stroke="#CFC8BA" stroke-width="1"/>
+
+  <!-- LEFT: Without Role Gate -->
+  <text x="40" y="42" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#4A463F">Without Role Gate</text>
+  <text x="40" y="58" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">400-grit noise · doctrine repeated in every worker</text>
+
+  <!-- Parent noisy -->
+  <rect x="40" y="74" width="360" height="36" fill="url(#r50)" stroke="#857D70" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="130" y="82" width="180" height="20" fill="#F4F1EA"/>
+  <text x="220" y="96" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#171614">Parent + full doctrine</text>
+
+  <!-- 3 noisy workers -->
+  <line x1="96" y1="110" x2="96" y2="134" stroke="#857D70" stroke-width="1"/>
+  <rect x="40" y="134" width="112" height="84" fill="url(#r50)" stroke="#857D70" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="48" y="144" width="96" height="18" fill="#F4F1EA"/>
+  <text x="96" y="157" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#171614">Worker 1</text>
+  <rect x="48" y="168" width="96" height="14" fill="#F4F1EA"/>
+  <text x="96" y="178" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#615B52">+doctrine tax</text>
+  <rect x="48" y="186" width="96" height="14" fill="#F4F1EA"/>
+  <text x="96" y="196" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#615B52">+re-probe host</text>
+  <line x1="220" y1="110" x2="220" y2="134" stroke="#857D70" stroke-width="1"/>
+  <rect x="164" y="134" width="112" height="84" fill="url(#r50)" stroke="#857D70" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="172" y="144" width="96" height="18" fill="#F4F1EA"/>
+  <text x="220" y="157" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#171614">Worker 2</text>
+  <rect x="172" y="168" width="96" height="14" fill="#F4F1EA"/>
+  <text x="220" y="178" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#615B52">+doctrine tax</text>
+  <rect x="172" y="186" width="96" height="14" fill="#F4F1EA"/>
+  <text x="220" y="196" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#615B52">+re-probe host</text>
+  <line x1="344" y1="110" x2="344" y2="134" stroke="#857D70" stroke-width="1"/>
+  <rect x="288" y="134" width="112" height="84" fill="url(#r50)" stroke="#857D70" stroke-width="1" shape-rendering="crispEdges"/>
+  <rect x="296" y="144" width="96" height="18" fill="#F4F1EA"/>
+  <text x="344" y="157" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#171614">Worker 3</text>
+  <rect x="296" y="168" width="96" height="14" fill="#F4F1EA"/>
+  <text x="344" y="178" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#615B52">+doctrine tax</text>
+  <rect x="296" y="186" width="96" height="14" fill="#F4F1EA"/>
+  <text x="344" y="196" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#615B52">+re-probe host</text>
+
+  <text x="40" y="246" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">Bloated reasoning · 40% timeout risk on multi-step</text>
+
+  <!-- RIGHT: With Migaki Role Gate -->
+  <text x="480" y="42" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#171614">With Migaki Role Gate</text>
+  <text x="480" y="58" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">8000-grit honed edge · workers get task only</text>
+
+  <!-- Parent clean -->
+  <rect x="480" y="74" width="360" height="36" fill="#EAE5DA" stroke="#171614" stroke-width="1.2"/>
+  <rect x="480" y="74" width="360" height="6" fill="url(#r12)" shape-rendering="crispEdges"/>
+  <text x="660" y="97" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#171614">Parent · SKILL.md (~800 tok) + env-probe (1x)</text>
+
+  <!-- Cinnabar Role Gate rule -->
+  <line x1="480" y1="124" x2="840" y2="124" stroke="#A3341D" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <!-- 3 clean workers -->
+  <line x1="536" y1="110" x2="536" y2="138" stroke="#4A463F" stroke-width="1"/>
+  <rect x="484" y="142" width="112" height="76" fill="url(#r25)" shape-rendering="crispEdges"/>
+  <rect x="480" y="138" width="112" height="76" fill="#EAE5DA" stroke="#171614" stroke-width="1.2"/>
+  <rect x="480" y="138" width="112" height="4" fill="#171614" shape-rendering="crispEdges"/>
+  <text x="536" y="160" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#171614">Worker 1</text>
+  <text x="536" y="178" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#4A463F">4-block brief</text>
+  <text x="536" y="194" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#615B52">~150 tok</text>
+  <line x1="660" y1="110" x2="660" y2="138" stroke="#4A463F" stroke-width="1"/>
+  <rect x="608" y="142" width="112" height="76" fill="url(#r25)" shape-rendering="crispEdges"/>
+  <rect x="604" y="138" width="112" height="76" fill="#EAE5DA" stroke="#171614" stroke-width="1.2"/>
+  <rect x="604" y="138" width="112" height="4" fill="#171614" shape-rendering="crispEdges"/>
+  <text x="660" y="160" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#171614">Worker 2</text>
+  <text x="660" y="178" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#4A463F">4-block brief</text>
+  <text x="660" y="194" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#615B52">~150 tok</text>
+  <line x1="784" y1="110" x2="784" y2="138" stroke="#4A463F" stroke-width="1"/>
+  <rect x="732" y="142" width="112" height="76" fill="url(#r25)" shape-rendering="crispEdges"/>
+  <rect x="728" y="138" width="112" height="76" fill="#EAE5DA" stroke="#171614" stroke-width="1.2"/>
+  <rect x="728" y="138" width="112" height="4" fill="#171614" shape-rendering="crispEdges"/>
+  <text x="784" y="160" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#171614">Worker 3</text>
+  <text x="784" y="178" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#4A463F">4-block brief</text>
+  <text x="784" y="194" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#615B52">~150 tok</text>
+
+  <text x="480" y="246" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#4A463F">Doctrine stays in parent · 0% timeouts · ~55% fewer tokens</text>
+</svg>
