@@ -84,17 +84,25 @@ tokens. Migaki draws a hard line between planes.
 
 ## Measured savings
 
-Abstracted across **72 live runs** spanning **Ubuntu 24.04 Linux and Windows**, Claude Opus 5.5 / 5.6,
+Abstracted across **162 live runs** spanning **Ubuntu 24.04 Linux and Windows**, Claude Opus 5.5 / 5.6,
 DeepSeek 1214, and unedited official **Terminal-Bench 2.1** tasks:
 
 <p align="center">
-  <img src="assets/metrics-light.svg#gh-light-mode-only" alt="Migaki verified savings across 72 live runs: 55-60% faster median wall time, ~55% fewer output tokens and cost, 4.85x faster on Opus 5.6 10-span vs xhigh, 0% vs 40% timeouts, 0 overhead on 1-file tasks" width="760" />
-  <img src="assets/metrics-dark.svg#gh-dark-mode-only" alt="Migaki verified savings across 72 live runs: 55-60% faster median wall time, ~55% fewer output tokens and cost, 4.85x faster on Opus 5.6 10-span vs xhigh, 0% vs 40% timeouts, 0 overhead on 1-file tasks" width="760" />
+  <img src="assets/metrics-light.svg#gh-light-mode-only" alt="Migaki verified savings across 162 live runs: 55-60% faster median wall time, ~55% fewer output tokens and cost, 4.16x faster on Opus 5.6 40-span vs xhigh, 0% vs 40% timeouts, 0 overhead on 1-file tasks" width="760" />
+  <img src="assets/metrics-dark.svg#gh-dark-mode-only" alt="Migaki verified savings across 162 live runs: 55-60% faster median wall time, ~55% fewer output tokens and cost, 4.16x faster on Opus 5.6 40-span vs xhigh, 0% vs 40% timeouts, 0 overhead on 1-file tasks" width="760" />
 </p>
 
 - **55–60% faster** median wall time on multi-step systems tasks (including a 3-arm Linux ablation proving the gain holds without Windows shell friction).
 - **~55% fewer output tokens and lower cost** by budgeting inline proof instead of letting workers author throwaway test suites.
-- **4.85×–5.24× faster total wall time** and **2.32×–2.54× fewer tool/activity items** across a 10-task stdlib engineering span (30 live runs, 100% pass rate on all three arms):
+- **4.00×–4.41× faster total wall time** and **2.12×–2.76× fewer tool/activity items** across a **30-task hard multi-path span** (90 live runs across 6 domains: algorithms, numerical/math, compilers/types, systems/storage, compression/indexing, protocols/verification — **30/30 win rate** vs `xhigh`, 100% pass rate on all three arms):
+
+| Arm (30 hard tasks · 90 runs) | Pass | Total wall | Median | Activity items | vs `5.6 xhigh` |
+|---|---|---|---|---|---|
+| **Opus 5.6 Migaki** (`medium`) | 30/30 | **3,898.5s** | 126.6s | **260** (8.7/task) | **4.00× faster · 2.76× fewer items** |
+| **Opus 5.5 Migaki** (`medium`) | 30/30 | **3,537.9s** | 110.0s | **339** (11.3/task) | **4.41× faster · 2.12× fewer items** |
+| **Opus 5.6 Plain** (`xhigh`) | 30/30 | 15,587.4s | 328.7s | 717 (23.9/task) | baseline |
+
+- **4.85×–5.24× faster total wall time** across the **10-task stdlib engineering span** (30 live runs, 62/62 assertions on all three arms):
 
 | Arm (10 tasks · 62 assertions) | Pass | Total wall | Median | Activity items | vs `5.6 xhigh` |
 |---|---|---|---|---|---|
