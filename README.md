@@ -84,16 +84,24 @@ tokens. Migaki draws a hard line between planes.
 
 ## Measured savings
 
-Abstracted across **37 live runs** spanning **Ubuntu 24.04 Linux and Windows**, multiple
-reasoning models, and unedited official **Terminal-Bench 2.1** tasks:
+Abstracted across **72 live runs** spanning **Ubuntu 24.04 Linux and Windows**, Claude Opus 5.5 / 5.6,
+DeepSeek 1214, and unedited official **Terminal-Bench 2.1** tasks:
 
 <p align="center">
-  <img src="assets/metrics-light.svg#gh-light-mode-only" alt="Migaki verified savings: 55-60% faster median wall time, ~55% fewer output tokens and cost, 0% vs 40% timeouts, 0 overhead on 1-file tasks" width="760" />
-  <img src="assets/metrics-dark.svg#gh-dark-mode-only" alt="Migaki verified savings: 55-60% faster median wall time, ~55% fewer output tokens and cost, 0% vs 40% timeouts, 0 overhead on 1-file tasks" width="760" />
+  <img src="assets/metrics-light.svg#gh-light-mode-only" alt="Migaki verified savings across 72 live runs: 55-60% faster median wall time, ~55% fewer output tokens and cost, 4.85x faster on Opus 5.6 10-span vs xhigh, 0% vs 40% timeouts, 0 overhead on 1-file tasks" width="760" />
+  <img src="assets/metrics-dark.svg#gh-dark-mode-only" alt="Migaki verified savings across 72 live runs: 55-60% faster median wall time, ~55% fewer output tokens and cost, 4.85x faster on Opus 5.6 10-span vs xhigh, 0% vs 40% timeouts, 0 overhead on 1-file tasks" width="760" />
 </p>
 
 - **55–60% faster** median wall time on multi-step systems tasks (including a 3-arm Linux ablation proving the gain holds without Windows shell friction).
 - **~55% fewer output tokens and lower cost** by budgeting inline proof instead of letting workers author throwaway test suites.
+- **4.85×–5.24× faster total wall time** and **2.32×–2.54× fewer tool/activity items** across a 10-task stdlib engineering span (30 live runs, 100% pass rate on all three arms):
+
+| Arm (10 tasks · 62 assertions) | Pass | Total wall | Median | Activity items | vs `5.6 xhigh` |
+|---|---|---|---|---|---|
+| **Opus 5.6 Migaki** (`medium`) | 10/10 | **913.6s** | 99.3s | **84** (8.4/task) | **4.85× faster · 2.54× fewer items** |
+| **Opus 5.5 Migaki** (`medium`) | 10/10 | **844.4s** | 66.4s | **92** (9.2/task) | **5.24× faster · 2.32× fewer items** |
+| **Opus 5.6 Plain** (`xhigh`) | 10/10 | 4,426.9s | 364.9s | 213 (21.3/task) | baseline |
+
 - **0% timeout rate** across multi-step runs (40% baseline timeout rate on the same tasks).
 - **Zero added overhead** on small 1-file fixes under the No-Op Gate.
 
