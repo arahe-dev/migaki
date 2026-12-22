@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 356" width="880" height="356" role="img">
   <title>Migaki Verified Savings</title>
-  <desc>Abstracted benchmark savings across 162 live runs on Ubuntu Linux, Windows, Claude Opus 5.5/5.6, DeepSeek 1214, and Terminal-Bench 2.1.</desc>
+  <desc>Abstracted benchmark savings across 192 live runs on Ubuntu Linux, Windows, Claude Opus 5.5/5.6, DeepSeek 1214, and Terminal-Bench 2.1.</desc>
   <defs>
     <pattern id="m37" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
     <pattern id="m50" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="0" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="2" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="0" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="4" y="4" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="2" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/><rect x="6" y="6" width="2" height="2" fill="#171614" shape-rendering="crispEdges"/></pattern>
@@ -8,7 +8,7 @@
   <rect width="880" height="356" fill="#F4F1EA"/>
 
   <!-- Header & Legend -->
-  <text x="40" y="34" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">162 live runs · Linux &amp; Windows · Opus 5.5/5.6 · DeepSeek 1214 · TB 2.1</text>
+  <text x="40" y="34" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">192 live runs · Linux &amp; Windows · Opus 5.5/5.6 · DeepSeek 1214 · TB 2.1</text>
 
   <rect x="646" y="24" width="12" height="12" fill="url(#m37)" stroke="#857D70" stroke-width="1" shape-rendering="crispEdges"/>
   <text x="664" y="34" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#615B52">Baseline</text>
@@ -41,12 +41,12 @@
   <rect x="260" y="138" width="198" height="14" fill="#171614" shape-rendering="crispEdges"/>
   <text x="724" y="144" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="500" fill="#171614">~-55%</text>
 
-  <!-- Row 3: Opus 5.6 40-span wall time -->
-  <text x="40" y="190" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#171614">Opus 5.6 40-span</text>
-  <text x="40" y="205" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#615B52">med Migaki vs xhigh (40/40 pass)</text>
+  <!-- Row 3: Opus 5.6 same-effort 30-span -->
+  <text x="40" y="190" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#171614">Opus 5.6 med 30-span</text>
+  <text x="40" y="205" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#615B52">same-effort (4.00x vs xhigh)</text>
   <rect x="260" y="176" width="440" height="14" fill="url(#m37)" stroke="#857D70" stroke-width="1" shape-rendering="crispEdges"/>
-  <rect x="260" y="194" width="106" height="14" fill="#171614" shape-rendering="crispEdges"/>
-  <text x="724" y="200" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="500" fill="#171614">-76% (4.16x)</text>
+  <rect x="260" y="194" width="296" height="14" fill="#171614" shape-rendering="crispEdges"/>
+  <text x="724" y="200" font-family="'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="500" fill="#171614">-33% (1.49x)</text>
 
   <!-- Row 4: Timeout & shell error rate -->
   <text x="40" y="246" font-family="'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#171614">Timeouts &amp; shell errs</text>
